@@ -1,0 +1,27 @@
+# Stroke Segmentor
+
+Python package `stroke_segmentor` (Poetry): ischemic stroke lesion segmentation in MRI.
+
+## Layout
+- `stroke_segmentor/`: package with `inferer.py` (segmentation entry point), `model_handler.py` (model loading), `zenodo.py` (download of the model weights from Zenodo) and `utils/`.
+- `tests/`: pytest suite (`test_inferer.py`, `test_model_handler.py`, `test_zenodo.py`). `docs/`: Sphinx documentation. `CONTRIBUTING.md`.
+
+## Commands
+```bash
+poetry install --with dev
+poetry run pytest
+poetry run flake8 . --select=E9,F63,F7,F82
+```
+Python ^3.9, CI tests 3.9 to 3.13. Versions come from git tags (poetry-dynamic-versioning).
+
+## Project-specific review points
+- Downloads: check that downloaded weights are verified or cached as before, and that the tests mock the network (`pytest-mock`).
+- Input handling of the inferer (channel order, orientation, intensity scaling) changes results of every user.
+
+## Rules for reviews and answers
+
+- This repository is public, so everything you write here is public. Never quote patient data, credentials or private information about people.
+- Claude only reviews and answers in this repository, it does not push to branches.
+- Report problems that a change introduces and that you checked, with the file and line. Do not comment on formatting: it is done automatically by black (a maintainer comments `/format` on the pull request).
+- Check the numerics of image code: array axes and orientation, voxel spacing, dtype and value range, and whether label maps stay integer-valued.
+- Check that a change keeps the public API and the documented behavior (README, `docs/`) consistent, and that new behavior has a test.
